@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBERPSYCHO.SYS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="scanlines"></div>
+
+<header>
+    <div class="logo">CYBER<span>PSYCHO</span>.SYS</div>
+    <div id="system-status">SYSTEM ONLINE</div>
+</header>
+
+<main id="main">
+    <section class="stats">
+        <h2>SUBJECT STATUS</h2>
+
+        <p>HUMANITY <span id="humanity-value">100%</span></p>
+        <div class="bar"><div id="humanity-bar"></div></div>
+
+        <p>STABILITY <span id="stability-value">100%</span></p>
+        <div class="bar"><div id="stability-bar"></div></div>
+
+        <p>IMPLANTATION <span id="implant-value">0%</span></p>
+        <div class="bar"><div id="implant-bar"></div></div>
+
+        <p>CYBERPSYCHOSIS <span id="psycho-value">0%</span></p>
+        <div class="bar"><div id="psycho-bar"></div></div>
+    </section>
+
+    <section class="center">
+        <div class="subject" id="subject">
+            <div class="subject-symbol">◉</div>
+            <div id="stage">STAGE 0 — HUMAN</div>
+        </div>
+
+        <h1 id="title">WELCOME, USER</h1>
+        <p id="description">Your body is still yours.</p>
+
+        <button id="install">INSTALL IMPLANT</button>
+        <button id="reset" class="secondary">RESET SYSTEM</button>
+    </section>
+
+    <section class="implants">
+        <h2>AVAILABLE HARDWARE</h2>
+
+        <div class="implant" data-name="KIROSHI OPTICS">
+            <h3>KIROSHI OPTICS</h3>
+            <p>Cybernetic visual enhancement.</p>
+            <button onclick="installImplant(15, 'KIROSHI OPTICS')">
+                INSTALL
+            </button>
+        </div>
+
+        <div class="implant">
+            <h3>GORILLA ARMS</h3>
+            <p>Mechanical arm replacement.</p>
+            <button onclick="installImplant(20, 'GORILLA ARMS')">
+                INSTALL
+            </button>
+        </div>
+
+        <div class="implant">
+            <h3>NEURAL LINK</h3>
+            <p>Direct neural connection.</p>
+            <button onclick="installImplant(25, 'NEURAL LINK')">
+                INSTALL
+            </button>
+        </div>
+
+        <div class="implant">
+            <h3>MILITECH BERSERK</h3>
+            <p>Experimental combat system.</p>
+            <button onclick="installImplant(30, 'MILITECH BERSERK')">
+                INSTALL
+            </button>
+        </div>
+    </section>
+</main>
+
+<section class="terminal">
+    <div class="terminal-header">SYSTEM TERMINAL</div>
+    <div id="terminal-content">
+        <p>> Initializing system...</p>
+        <p>> User connected.</p>
+        <p>> Waiting for commands...</p>
+    </div>
+</section>
+
+<div id="ending" class="ending hidden">
+    <h1>CYBERPSYCHOSIS</h1>
+    <h2>DETECTED</h2>
+    <p>HUMANITY: 0%</p>
+    <p>ORGANIC STATUS: IRRELEVANT</p>
+    <p>YOU ARE NO LONGER HUMAN.</p>
+    <button onclick="resetSystem()">REBOOT</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #08090c;
+    color: #e8e8e8;
+    font-family: 'Share Tech Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: 0.5s;
+}
+
+.scanlines {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    background: repeating-linear-gradient(
+        transparent 0px,
+        rgba(255,255,255,0.025) 1px,
+        transparent 2px,
+        transparent 4px
+    );
+}
+
+header {
+    padding: 25px 5%;
+    border-bottom: 1px solid #292929;
+    display: flex;
+    justify-content: space-between;
+    color: #00eaff;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #ff1744;
+}
+
+#system-status {
+    color: #00ff88;
+}
+
+main {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 30px;
+    padding: 50px 5%;
+}
+
+.stats, .implants {
+    border: 1px solid #292929;
+    padding: 20px;
+    background: #101116;
+}
+
+h2 {
+    color: #00eaff;
+    margin-bottom: 25px;
+}
+
+.stats p {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.bar {
+    height: 8px;
+    background: #252525;
+    margin-top: 8px;
+}
+
+.bar div {
+    height: 100%;
+    width: 100%;
+    background: #00eaff;
+    transition: width 0.5s;
+}
+
+#humanity-bar, #stability-bar {
+    background: #00ff88;
+}
+
+#psycho-bar {
+    width: 0%;
+    background: #ff1744;
+}
+
+.center {
+    text-align: center;
+    padding: 20px;
+}
+
+.subject {
+    height: 230px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #333;
+    margin-bottom: 30px;
+    background: radial-gradient(#24242a, #08090c);
+}
+
+.subject-symbol {
+    font-size: 100px;
+    color: #00eaff;
+    text-shadow: 0 0 30px #00eaff;
+}
+
+h1 {
+    color: #ff1744;
+    margin-bottom: 15px;
+}
+
+button {
+    padding: 14px 20px;
+    background: transparent;
+    border: 1px solid #ff1744;
+    color: #ff1744;
+    font-family: inherit;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #ff1744;
+    color: white;
+    box-shadow: 0 0 20px #ff1744;
+}
+
+.secondary {
+    border-color: #555;
+    color: #aaa;
+    display: block;
+    margin: 15px auto;
+}
+
+.implant {
+    border-bottom: 1px solid #333;
+    padding: 15px 0;
+}
+
+.implant h3 {
+    color: #ff1744;
+    font-size: 16px;
+}
+
+.implant p {
+    color: #999;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.implant button {
+    margin-top: 10px;
+    padding: 8px 15px;
+}
+
+.terminal {
+    margin: 0 5% 40px;
+    background: #030405;
+    border: 1px solid #333;
+    min-height: 180px;
+}
+
+.terminal-header {
+    background: #15171d;
+    padding: 12px;
+    color: #00eaff;
+}
+
+#terminal-content {
+    padding: 15px;
+    color: #00ff88;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.ending {
+    position: fixed;
+    inset: 0;
+    background: #050000;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #ff1744;
+    animation: glitch 0.15s infinite;
+}
+
+.ending h1 {
+    font-size: clamp(30px, 7vw, 65px);
+}
+
+.ending h2 {
+    color: white;
+}
+
+.ending p {
+    margin: 10px;
+}
+
+.hidden {
+    display: none;
+}
+
+@keyframes glitch {
+    0% { transform: translate(0); }
+    25% { transform: translate(2px, -1px); }
+    50% { transform: translate(-2px, 1px); }
+    75% { transform: translate(1px, 2px); }
+    100% { transform: translate(0); }
+}
+
+body.mad {
+    background: #180000;
+}
+
+body.mad .subject {
+    border-color: #ff1744;
+}
+
+body.mad .subject-symbol {
+    color: #ff1744;
+    text-shadow: 0 0 40px red;
+}
+
+@media(max-width: 850px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+}
